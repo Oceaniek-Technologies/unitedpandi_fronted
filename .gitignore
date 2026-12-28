@@ -9,7 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
-!.env.example
+
 .anima
 est.md
 test.md
@@ -29,3 +29,8 @@ branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
 config.bat
+
+# Secrets
+.env
+.env.*
+!.env.example

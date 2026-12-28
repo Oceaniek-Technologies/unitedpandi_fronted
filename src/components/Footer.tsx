@@ -21,7 +21,7 @@ const Footer = () => {
             <li><Link to="/about" className="hover:text-white">About Us</Link></li>
             <li><Link to="/services" className="hover:text-white">Services</Link></li>
             <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-            <li><Link to="/document-search" className="hover:text-white">Verify Documents</Link></li>
+            <li><Link to="/verify-certificate" className="hover:text-white">Verify Certificate</Link></li>
             <li><Link to="/login" className="hover:text-white">Admin</Link></li>
           </ul>
         </div>

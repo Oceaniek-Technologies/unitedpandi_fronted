@@ -10,7 +10,7 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Services from "./pages/Services"
 import Contact from "./pages/Contact"
-import SearchDocs from "./pages/SearchDocs"
+import VerifyCertificate from "./pages/VerifyCertificate"
 import LoginPage from "./pages/LoginPage"
 import LoadingSpinner from "./components/LoadingSpinner"
 import { logoutUser } from "./store/authSlice"
@@ -73,7 +73,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/document-search" element={<SearchDocs />} />
+            <Route path="/verify-certificate" element={<VerifyCertificate />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
