@@ -31,15 +31,7 @@ const Footer = () => {
           <ul className="space-y-3 text-sm text-slate-300">
             <li className="flex items-center gap-2">
               <Mail size={16} />
-              <a href="mailto:info@unitedpandi.org" className="hover:text-white">info@unitedpandi.org</a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail size={16} />
-              <a href="mailto:claim@unitedpandi.org" className="hover:text-white">claim@unitedpandi.org</a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail size={16} />
-              <a href="mailto:apply@unitedpandi.org" className="hover:text-white">apply@unitedpandi.org</a>
+              <a href="mailto:info@theunitedpandi.com" className="hover:text-white">info@theunitedpandi.com</a>
             </li>
           </ul>
         </div>

@@ -62,16 +62,11 @@ const Home = () => {
           <div className="rounded-2xl bg-brand-deep p-8 text-white">
             <h3 className="text-xl font-semibold">Need to file a claim?</h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Email claims with vessel details and supporting photos. For new cover, write to the applications desk.
+              Email vessel details and supporting photos, or write for new cover.
             </p>
-            <div className="mt-6 space-y-2 text-sm">
-              <p>
-                Claims: <a className="font-semibold text-white underline" href="mailto:claim@unitedpandi.org">claim@unitedpandi.org</a>
-              </p>
-              <p>
-                Applications: <a className="font-semibold text-white underline" href="mailto:apply@unitedpandi.org">apply@unitedpandi.org</a>
-              </p>
-            </div>
+            <p className="mt-6 text-sm">
+              <a className="font-semibold text-white underline" href="mailto:info@theunitedpandi.com">info@theunitedpandi.com</a>
+            </p>
           </div>
         </div>
       </section>

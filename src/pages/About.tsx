@@ -77,22 +77,13 @@ const About = () => {
         <div className="page-shell max-w-3xl">
           <h2 className="text-3xl font-bold">Need to submit a claim?</h2>
           <p className="mt-4 text-slate-300">
-            Email claims with vessel details and supporting photos. For new cover, write to the applications desk.
+            Email vessel details and supporting photos, or write for new cover.
           </p>
-          <div className="mt-6 space-y-2 text-sm">
-            <p>
-              Claims:{" "}
-              <a className="font-semibold text-white underline" href="mailto:claim@unitedpandi.org">
-                claim@unitedpandi.org
-              </a>
-            </p>
-            <p>
-              Applications:{" "}
-              <a className="font-semibold text-white underline" href="mailto:apply@unitedpandi.org">
-                apply@unitedpandi.org
-              </a>
-            </p>
-          </div>
+          <p className="mt-6 text-sm">
+            <a className="font-semibold text-white underline" href="mailto:info@theunitedpandi.com">
+              info@theunitedpandi.com
+            </a>
+          </p>
           <Link
             to="/contact"
             className="mt-8 inline-flex rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white hover:bg-[#b01c21]"

@@ -58,7 +58,7 @@ const Contact = () => {
           <p className="text-sm font-semibold uppercase tracking-wider text-white/70">Contact</p>
           <h1 className="mt-2 text-4xl font-bold">Speak with United P&I</h1>
           <p className="mt-4 max-w-2xl text-slate-300">
-            Send a message, or write directly to the general, claims, or applications desk.
+            Send a message, or write directly to info@theunitedpandi.com.
           </p>
         </div>
       </section>
@@ -121,13 +121,7 @@ const Contact = () => {
               </p>
               <p className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 text-brand-red" />
-                <span>
-                  General: <a className="text-brand-navy" href="mailto:info@unitedpandi.org">info@unitedpandi.org</a>
-                  <br />
-                  Claims: <a className="text-brand-navy" href="mailto:claim@unitedpandi.org">claim@unitedpandi.org</a>
-                  <br />
-                  Applications: <a className="text-brand-navy" href="mailto:apply@unitedpandi.org">apply@unitedpandi.org</a>
-                </span>
+                <a className="text-brand-navy" href="mailto:info@theunitedpandi.com">info@theunitedpandi.com</a>
               </p>
             </div>
           </div>
