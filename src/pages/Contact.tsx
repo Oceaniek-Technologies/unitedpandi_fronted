@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react"
+import { Mail } from "lucide-react"
 import { useState, type ChangeEvent, type FormEvent } from "react"
 import toast from "react-hot-toast"
 import API_URL from "../content.js"
@@ -115,10 +115,6 @@ const Contact = () => {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-semibold text-brand-deep">Contact information</h2>
             <div className="mt-5 space-y-4 text-sm text-slate-600">
-              <p className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 text-brand-red" />
-                Hong Kong, Singapore
-              </p>
               <p className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 text-brand-red" />
                 <a className="text-brand-navy" href="mailto:info@theunitedpandi.com">info@theunitedpandi.com</a>

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AlertTriangle, Ban, CheckCircle2, Clock, HelpCircle, Info, Loader2, PauseCircle, Search, ShieldCheck } from "lucide-react"
+import { AlertTriangle, Ban, CheckCircle2, Clock, HelpCircle, Loader2, PauseCircle, Search, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import API_URL from "../content.js"
@@ -186,12 +186,6 @@ export default function VerifyCertificate() {
             ) : (
               <ResultBanner result={outcome.result} label={`Searched for ${outcome.searched}`} />
             )}
-
-            <p className="flex items-start gap-2 text-sm text-slate-600">
-              <Info className="mt-0.5 h-4 w-4 shrink-0" />
-              This result is a database record match. It is not independent proof that a certificate is authentic. To
-              confirm authenticity, contact the issuing insurer.
-            </p>
           </div>
         )}
       </div>

@@ -31,6 +31,4 @@ temp_interactive_push.bat
 config.bat
 
 # Secrets
-.env
-.env.*
 !.env.example

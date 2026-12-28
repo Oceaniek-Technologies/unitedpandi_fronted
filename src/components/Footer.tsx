@@ -4,7 +4,7 @@ import { Mail } from "lucide-react"
 const Footer = () => {
   return (
     <footer className="mt-auto bg-brand-deep text-white">
-      <div className="page-shell grid gap-10 py-12 md:grid-cols-4">
+      <div className="page-shell grid gap-10 py-12 md:grid-cols-3">
         <div>
           <div className="mb-4 inline-flex rounded-lg bg-white px-3 py-2">
             <img src="/logo.svg" alt="United P&I" className="h-10 w-auto" />
@@ -34,11 +34,6 @@ const Footer = () => {
               <a href="mailto:info@theunitedpandi.com" className="hover:text-white">info@theunitedpandi.com</a>
             </li>
           </ul>
-        </div>
-
-        <div>
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Offices</h3>
-          <p className="text-sm leading-relaxed text-slate-300">Hong Kong · Singapore</p>
         </div>
       </div>
 
