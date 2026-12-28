@@ -1,28 +1,27 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux"
 import {
-  BellRing,
   ChevronDown,
   ExternalLink,
-  FolderOpen,
+  History,
   LayoutDashboard,
   LogOut,
   Mail,
   Menu,
   PanelLeftClose,
+  ScanSearch,
   Search,
+  ShieldCheck,
   UserCircle,
   X,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { logoutUser } from "../store/authSlice"
-import { getDashboard } from "./lib/api"
-import { DOCUMENT_TYPES } from "./lib/documentTypes"
 
 const COLLAPSE_KEY = "dashboard-sidebar-collapsed"
 
-function NavItem({ to, end, icon, label, title, collapsed, onNavigate, badge }) {
+function NavItem({ to, end, icon, label, title, collapsed, onNavigate }) {
   const Icon = icon
   return (
     <NavLink
@@ -43,13 +42,6 @@ function NavItem({ to, end, icon, label, title, collapsed, onNavigate, badge }) 
           {isActive && !collapsed && <span className="absolute inset-y-1.5 left-0 w-1 rounded-r-full bg-blue-600" />}
           <Icon className={cn("h-[18px] w-[18px] shrink-0", isActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600")} />
           {!collapsed && <span className="truncate">{label}</span>}
-          {badge ? (
-            collapsed ? (
-              <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white" />
-            ) : (
-              <span className="ml-auto rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-amber-800">{badge}</span>
-            )
-          ) : null}
         </>
       )}
     </NavLink>
@@ -142,8 +134,7 @@ function ProfileMenu({ user, initials, onSignOut }) {
   )
 }
 
-function Sidebar({ data, collapsed = false, onNavigate, onSignOut, onToggleCollapsed, showCollapseToggle = false }) {
-  const alerts = data ? data.summary.expired + data.summary.expiringSoon : 0
+function Sidebar({ collapsed = false, onNavigate, onSignOut, onToggleCollapsed, showCollapseToggle = false }) {
   const common = { collapsed, onNavigate }
 
   return (
@@ -191,20 +182,11 @@ function Sidebar({ data, collapsed = false, onNavigate, onSignOut, onToggleColla
 
       <nav className={cn("flex-1 space-y-1 overflow-y-auto py-4", collapsed ? "px-2" : "px-3")} aria-label="Dashboard">
         <NavItem to="/dashboard" end icon={LayoutDashboard} label="Overview" {...common} />
-        <NavItem to="/dashboard/expiring" icon={BellRing} label="Expiry alerts" badge={alerts || null} {...common} />
 
-        <SectionLabel collapsed={collapsed}>Manage records</SectionLabel>
-        <NavItem to="/dashboard/documents" end icon={FolderOpen} label="All records" {...common} />
-        {DOCUMENT_TYPES.map((type) => (
-          <NavItem
-            key={type.key}
-            to={`/dashboard/documents/${type.key}`}
-            icon={type.icon}
-            label={type.navLabel || type.pluralLabel}
-            title={type.pluralLabel}
-            {...common}
-          />
-        ))}
+        <SectionLabel collapsed={collapsed}>Ship insurance</SectionLabel>
+        <NavItem to="/dashboard/certificates" icon={ShieldCheck} label="Certificates" {...common} />
+        <NavItem to="/dashboard/verification-activity" icon={ScanSearch} label="Verification activity" {...common} />
+        <NavItem to="/dashboard/certificate-history" icon={History} label="Change history" {...common} />
 
         <SectionLabel collapsed={collapsed}>Inbox</SectionLabel>
         <NavItem to="/dashboard/contacts" icon={Mail} label="Contact messages" {...common} />
@@ -248,31 +230,9 @@ export default function DashboardLayout() {
   const location = useLocation()
   const user = useSelector((state) => state.auth.user)
 
-  const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState("")
   const [menuOpen, setMenuOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1")
   const [search, setSearch] = useState("")
-  const requestId = useRef(0)
-
-  const load = useCallback(async () => {
-    const id = ++requestId.current
-    setError("")
-    try {
-      const result = await getDashboard()
-      if (id === requestId.current) setData(result)
-    } catch (err) {
-      if (id === requestId.current) setError(err.message || "Could not load the dashboard.")
-    } finally {
-      if (id === requestId.current) setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    load()
-  }, [load])
-
   // Close the mobile drawer whenever the page changes, and start every page at the top.
   useEffect(() => {
     setMenuOpen(false)
@@ -296,7 +256,7 @@ export default function DashboardLayout() {
   const submitSearch = (event) => {
     event.preventDefault()
     const q = search.trim()
-    navigate(q ? `/dashboard/documents?q=${encodeURIComponent(q)}` : "/dashboard/documents")
+    navigate(q ? `/dashboard/certificates?q=${encodeURIComponent(q)}` : "/dashboard/certificates")
     setSearch("")
   }
 
@@ -322,7 +282,6 @@ export default function DashboardLayout() {
         )}
       >
         <Sidebar
-          data={data}
           collapsed={collapsed}
           onSignOut={signOut}
           onToggleCollapsed={toggleCollapsed}
@@ -343,7 +302,7 @@ export default function DashboardLayout() {
             >
               <X className="h-5 w-5" />
             </button>
-            <Sidebar data={data} onNavigate={() => setMenuOpen(false)} onSignOut={signOut} />
+            <Sidebar onNavigate={() => setMenuOpen(false)} onSignOut={signOut} />
           </aside>
         </div>
       )}
@@ -368,8 +327,8 @@ export default function DashboardLayout() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search all records..."
-              aria-label="Search all records"
+              placeholder="Search certificates..."
+              aria-label="Search certificates"
               className="h-9 w-full rounded-md border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </form>
@@ -378,7 +337,7 @@ export default function DashboardLayout() {
         </header>
 
         <main className="w-full px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <Outlet context={{ data, loading, error, reload: load }} />
+          <Outlet />
         </main>
       </div>
     </div>

@@ -20,7 +20,7 @@ const services = [
   {
     icon: FileSearch,
     title: "Document verification",
-    description: "Public lookup for certificates of competency, seaman records, and vessel certificates.",
+    description: "Public lookup for ship insurance certificates by certificate number or IMO number.",
   },
   {
     icon: LifeBuoy,

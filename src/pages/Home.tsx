@@ -46,14 +46,13 @@ const Home = () => {
       <section className="bg-white py-16">
         <div className="page-shell grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand-red">Document registry</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-red">Certificate registry</p>
             <h2 className="mt-2 text-3xl font-bold text-brand-deep">Verify certificates in seconds</h2>
             <p className="mt-4 text-slate-600">
-              Search Certificates of Competency, seaman documents, special endorsements, and vessel certificates by name,
-              certificate number, or IMO.
+              Check a ship insurance certificate against our records by certificate number or IMO number.
             </p>
             <Link
-              to="/document-search"
+              to="/verify-certificate"
               className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white hover:bg-[#b01c21]"
             >
               <FileSearch className="h-4 w-4" />

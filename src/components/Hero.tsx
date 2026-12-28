@@ -59,17 +59,17 @@ const Hero = () => {
             Cover that stays with your vessel, crew, and cargo.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            United P&I supports shipowners and operators with practical insurance, document verification, and claims
+            United P&I supports shipowners and operators with practical insurance, certificate verification, and claims
             support across Hong Kong and Singapore.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
-              onClick={() => navigate("/document-search")}
+              onClick={() => navigate("/verify-certificate")}
               className="rounded-lg bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#b01c21]"
             >
-              Verify Documents
+              Verify Certificate
             </button>
             <button
               type="button"

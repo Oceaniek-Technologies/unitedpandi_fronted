@@ -1,4 +1,4 @@
-import { useNavigate, useOutletContext } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux"
 import { LogOut, Mail, ShieldCheck, UserRound } from "lucide-react"
 import { logoutUser } from "../../store/authSlice"
@@ -30,9 +30,7 @@ function sessionTime(token) {
 export default function ProfilePage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const user = useSelector((state) => state.auth.user)
-  const { data } = useOutletContext()
-  const admin = data?.currentAdmin || user
+  const admin = useSelector((state) => state.auth.user)
 
   const signOut = async () => {
     await dispatch(logoutUser())

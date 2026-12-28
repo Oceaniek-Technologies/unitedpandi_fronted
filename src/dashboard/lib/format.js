@@ -59,3 +59,15 @@ export function fromInputDate(value) {
 export function plural(count, one, many) {
   return `${count.toLocaleString()} ${count === 1 ? one : many}`
 }
+
+// For calendar days stored as midnight UTC: shows the same day in every time zone.
+export function formatDay(value) {
+  if (!value) return "—"
+  const [year, month, day] = String(value).slice(0, 10).split("-").map(Number)
+  return formatDate(new Date(year, month - 1, day))
+}
+
+export function formatDateTime(value) {
+  if (!value) return "—"
+  return format(new Date(value), "dd MMM yyyy, HH:mm")
+}
